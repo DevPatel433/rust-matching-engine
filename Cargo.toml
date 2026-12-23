@@ -1,0 +1,38 @@
+[package]
+name = "rust-matching-engine"
+version = "0.1.0"
+authors = ["Dev Patel"]
+repository = "https://github.com/DevPatel433/rust-matching-engine"
+edition = "2021"
+rust-version = "1.75"
+description = "Deterministic, allocation-light limit order book and matching engine with price-time priority"
+license = "MIT"
+readme = "README.md"
+keywords = ["orderbook", "matching-engine", "hft", "trading", "market-microstructure"]
+categories = ["algorithms", "data-structures", "finance"]
+
+[lib]
+name = "orderbook"
+path = "src/lib.rs"
+
+[[bin]]
+name = "obsim"
+path = "src/main.rs"
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+[[bench]]
+name = "book"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 1
+
+[profile.bench]
+inherits = "release"
